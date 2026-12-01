@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>경복궁 문화유산 탐방 앱</title>
+
+<!-- jQuery 1.11.1 -->
+<script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+
+<!-- jQuery Mobile 1.4.5 -->
+<link rel="stylesheet"
+href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+
+<script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+
+<style>
+body {
+    font-family: "Malgun Gothic", sans-serif;
+    background: #f5f5ef;
+}
+
+.custom-header {
+    background: #183f3e !important;
+    color: white !important;
+    text-shadow: none !important;
+    border: none !important;
+    text-align: center;
+    padding: 12px 0;
+}
+
+.custom-header h1 {
+    font-size: 20px !important;
+}
+
+.content-area {
+    padding: 15px !important;
+}
+
+.description {
+    color: #71817b;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.hero {
+    height: 205px;
+    border-radius: 12px;
+    background:
+    linear-gradient(to bottom,
+    rgba(20,65,60,0.05),
+    rgba(20,65,60,0.8)),
+    url("images/gyeongbokgung.jpg")
+    center / cover no-repeat;
+    position: relative;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.hero-text {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    color: white;
+    text-shadow: 1px 1px 3px #333;
+}
+
+.hero-text h2 {
+    font-size: 19px;
+}
+
+.ui-listview {
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.ui-listview li a {
+    color: #28675c !important;
+    font-weight: bold;
+    padding: 18px !important;
+}
+
+.step-box {
+    background: white;
+    border: 1px solid #d5ded8;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 15px;
+    color: #71817b;
+    line-height: 1.8;
+}
+
+.step-label {
+    background: #dcebe3;
+    color: #28675c;
+    border-radius: 15px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.section-title {
+    color: #28675c;
+    text-align: center;
+    font-size: 23px;
+}
+
+.media-box {
+    width: 100%;
+    margin: 15px 0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #e6ece7;
+}
+
+.media-box iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+    border: none;
+}
+
+.media-box video,
+.media-box img {
+    width: 100%;
+    display: block;
+}
+
+.notice {
+    background: #e6eee7;
+    border-left: 4px solid #419b8a;
+    padding: 12px;
+    color: #28675c;
+    margin: 15px 0;
+    border-radius: 4px;
+}
+
+audio {
+    width: 100%;
+    margin: 15px 0;
+}
+
+.move-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.move-buttons a {
+    flex: 1;
+    text-align: center;
+    background: #287165 !important;
+    color: white !important;
+    border: none !important;
+    text-shadow: none !important;
+    border-radius: 7px;
+    padding: 12px 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.custom-footer {
+    background: #e6eadf !important;
+    color: #405e54 !important;
+    text-align: center;
+    font-size: 13px;
+    padding: 12px 0;
+    border: none !important;
+    text-shadow: none !important;
+}
+</style>
+
+<script>
+
+// 페이지가 바뀌기 전에 모든 미디어 정지
+$(document).on("pagecontainerbeforechange", function() {
+
+    // HTML5 오디오 정지
+    $("audio").each(function() {
+        this.pause();
+        this.currentTime = 0;
+    });
+
+    // HTML5 비디오 정지
+    $("video").each(function() {
+        this.pause();
+        this.currentTime = 0;
+    });
+
+    // YouTube 영상 정지
+    var youtube = document.getElementById("youtubeMovie");
+
+    if (youtube && youtube.contentWindow) {
+        youtube.contentWindow.postMessage(
+            JSON.stringify({
+                event: "command",
+                func: "pauseVideo",
+                args: []
+            }),
+            "*"
+        );
+    }
+
+});
+
+</script>
+</head>
+
+<body>
+
+<!-- ================================= -->
+<!-- 1. 홈 화면 -->
+<!-- ================================= -->
+
+<div data-role="page" id="home">
+
+    <div data-role="header" class="custom-header">
+        <h1>경복궁 문화유산 탐방 앱</h1>
+    </div>
+
+    <div role="main" class="ui-content content-area">
+
+        <div class="hero">
+            <div class="hero-text">
+                <h2>서울의 궁궐, 모바일로 탐방하기</h2>
+                <p>이미지·영상·오디오로 다루는 jQuery Mobile 실습</p>
+            </div>
+        </div>
+
+        <p class="description">
+            목록에서 탐방할 콘텐츠를 선택하세요.
+            경복궁의 역사와 문화유산을 살펴볼 수 있습니다.
+        </p>
+
+        <ul data-role="listview" data-inset="true">
+
+            <li>
+                <a href="#intro" data-transition="slide">
+                    궁궐 소개
+                </a>
+            </li>
+
+            <li>
+                <a href="#movie"
+                   data-rel="dialog"
+                   data-transition="slide">
+                    경복궁 영상
+                </a>
+            </li>
+
+            <li>
+                <a href="#music1" data-transition="slide">
+                    경복궁 음악 1
+                </a>
+            </li>
+
+            <li>
+                <a href="#music2" data-transition="slide">
+                    경복궁 음악 2
+                </a>
+            </li>
+
+        </ul>
+
+        <div class="step-box">
+            <span class="step-label">STEP 02</span>
+            <p>
+                홈 화면 · 궁궐 소개 · 영상 · 음악 재생 기능을
+                구현합니다.
+            </p>
+        </div>
+
+    </div>
+
+    <div data-role="footer" class="custom-footer">
+        <h4>경복궁 문화유산 탐방 · jQuery Mobile 3단계 실습</h4>
+    </div>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- 2. 궁궐 소개 화면 -->
+<!-- ================================= -->
+
+<div data-role="page" id="intro">
+
+    <div data-role="header" class="custom-header">
+        <a href="#home"
+           data-icon="back"
+           data-transition="slide"
+           data-direction="reverse">
+            홈
+        </a>
+        <h1>궁궐 소개</h1>
+    </div>
+
+    <div role="main" class="ui-content content-area">
+
+        <h2>경복궁 알아보기</h2>
+
+        <p class="description">
+            경복궁의 역사와 아름다운 건축물,
+            올바른 관람 예절을 알아봅시다.
+        </p>
+
+        <div data-role="collapsible-set"
+             data-theme="a"
+             data-content-theme="a">
+
+            <div data-role="collapsible"
+                 data-collapsed="false">
+
+                <h3>1. 경복궁의 역사</h3>
+
+                <p>
+                    경복궁은 조선 왕조의 법궁으로
+                    1395년 태조 때 창건되었습니다.
+                </p>
+
+                <p>
+                    임진왜란 때 소실되었으며,
+                    고종 때 흥선대원군의 주도로 중건되었습니다.
+                </p>
+
+            </div>
+
+            <div data-role="collapsible">
+
+                <h3>2. 주요 건축물</h3>
+
+                <p>
+                    <strong>근정전</strong><br>
+                    왕의 즉위식과 국가의 주요 행사가
+                    열렸던 경복궁의 중심 건물입니다.
+                </p>
+
+                <p>
+                    <strong>경회루</strong><br>
+                    연못 위에 세워진 아름다운 누각입니다.
+                </p>
+
+                <p>
+                    <strong>향원정</strong><br>
+                    연못과 어우러진 아름다운 정자입니다.
+                </p>
+
+            </div>
+
+            <div data-role="collapsible">
+
+                <h3>3. 관람 예절</h3>
+
+                <ul>
+                    <li>문화유산을 소중히 다룹니다.</li>
+                    <li>건물과 시설물을 훼손하지 않습니다.</li>
+                    <li>지정된 관람 구역을 이용합니다.</li>
+                    <li>쓰레기는 지정된 장소에 버립니다.</li>
+                    <li>다른 관람객을 배려합니다.</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div data-role="footer" class="custom-footer">
+        <h4>경복궁 문화유산 탐방</h4>
+    </div>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- 3. 경복궁 영상 화면 -->
+<!-- ================================= -->
+
+<div data-role="page" id="movie">
+
+    <div data-role="header" class="custom-header">
+        <h1>경복궁 영상</h1>
+    </div>
+
+    <div role="main" class="ui-content content-area">
+
+        <h2 class="section-title">
+            경복궁 문화유산 영상
+        </h2>
+
+        <div class="notice">
+            경복궁의 모습과 문화유산을 영상으로 감상해 보세요.
+        </div>
+
+        <h3>① 국가유산청 YouTube 영상</h3>
+
+        <div class="media-box">
+
+            <iframe
+                id="youtubeMovie"
+                src="https://www.youtube.com/embed/I7NjEqYhTKA?enablejsapi=1"
+                title="100년 만에 되살아난 경복궁 부벽화"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
+        <p class="description">
+            국가유산청에서 소개한 경복궁 부벽화 관련 영상입니다.
+        </p>
+
+        <h3>② 로컬 MP4 영상</h3>
+
+        <div class="media-box">
+
+            <video controls preload="metadata">
+
+                <source
+                    src="videos/gyeongbokgung.mp4"
+                    type="video/mp4">
+
+                브라우저가 동영상 재생을 지원하지 않습니다.
+
+            </video>
+
+        </div>
+
+        <p class="description">
+            별도로 준비한 MP4 파일을 재생할 수 있습니다.
+        </p>
+
+        <div class="move-buttons">
+
+            <a href="#home"
+               data-rel="back"
+               data-transition="slide">
+                닫기 · 홈
+            </a>
+
+        </div>
+
+    </div>
+
+    <div data-role="footer" class="custom-footer">
+        <h4>경복궁 문화유산 탐방</h4>
+    </div>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- 4. 경복궁 음악 1 -->
+<!-- ================================= -->
+
+<div data-role="page" id="music1">
+
+    <div data-role="header" class="custom-header">
+
+        <a href="#home"
+           data-icon="back"
+           data-transition="slide"
+           data-direction="reverse">
+            홈
+        </a>
+
+        <h1>경복궁 음악 1</h1>
+
+    </div>
+
+    <div role="main" class="ui-content content-area">
+
+        <h2 class="section-title">궁궐 테마 음악 ①</h2>
+
+        <div class="notice">
+            첫 번째 교육용 연주곡
+        </div>
+
+        <audio controls preload="none">
+
+            <source
+                src="audio/music1.mp3"
+                type="audio/mpeg">
+
+            브라우저가 오디오 재생을 지원하지 않습니다.
+
+        </audio>
+
+        <div class="media-box">
+            <img
+                src="images/gyeongbokgung.jpg"
+                alt="경복궁 이미지">
+        </div>
+
+        <p class="description">
+            실습을 위해 준비한 첫 번째 음악 재생 화면입니다.
+        </p>
+
+        <div class="move-buttons">
+
+            <a href="#home"
+               data-transition="slide"
+               data-direction="reverse">
+                이전 · 홈
+            </a>
+
+            <a href="#music2"
+               data-transition="slide">
+                다음 음악
+            </a>
+
+        </div>
+
+    </div>
+
+    <div data-role="footer" class="custom-footer">
+        <h4>경복궁 문화유산 탐방 · jQuery Mobile 3단계 실습</h4>
+    </div>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- 5. 경복궁 음악 2 -->
+<!-- ================================= -->
+
+<div data-role="page" id="music2">
+
+    <div data-role="header" class="custom-header">
+
+        <a href="#home"
+           data-icon="back"
+           data-transition="slide"
+           data-direction="reverse">
+            홈
+        </a>
+
+        <h1>경복궁 음악 2</h1>
+
+    </div>
+
+    <div role="main" class="ui-content content-area">
+
+        <h2 class="section-title">궁궐 테마 음악 ②</h2>
+
+        <div class="notice">
+            두 번째 교육용 연주곡
+        </div>
+
+        <audio controls preload="none">
+
+            <source
+                src="audio/music2.mp3"
+                type="audio/mpeg">
+
+            브라우저가 오디오 재생을 지원하지 않습니다.
+
+        </audio>
+
+        <div class="media-box">
+            <img
+                src="images/gyeongbokgung.jpg"
+                alt="경복궁 이미지">
+        </div>
+
+        <p class="description">
+            두 번째 음악을 감상할 수 있습니다.
+            이전 음악 버튼을 눌러 첫 번째 음악으로 돌아갑니다.
+        </p>
+
+        <div class="move-buttons">
+
+            <a href="#music1"
+               data-transition="slide"
+               data-direction="reverse">
+                이전 음악
+            </a>
+
+            <a href="#home"
+               data-transition="slide">
+                다음 · 홈
+            </a>
+
+        </div>
+
+    </div>
+
+    <div data-role="footer" class="custom-footer">
+        <h4>경복궁 문화유산 탐방 · jQuery Mobile 3단계 실습</h4>
+    </div>
+
+</div>
+
+</body>
+</html>
