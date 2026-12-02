@@ -30,9 +30,10 @@
             list-style: none;
         }
 
+        /* 전체 사이트 너비 확대 */
         #wrapper {
-            width: 960px;
-            max-width: 96%;
+            width: 95%;
+            max-width: 1400px;
             margin: 0 auto;
             background: white;
             min-height: 100vh;
@@ -41,19 +42,19 @@
 
         /* 상단 제목 */
         header {
-            padding: 35px 20px;
+            padding: 40px 20px;
             text-align: center;
             background: #f6b66b;
             color: white;
         }
 
         header h1 {
-            font-size: 32px;
+            font-size: 34px;
             margin-bottom: 10px;
         }
 
         header p {
-            font-size: 14px;
+            font-size: 15px;
         }
 
         /* 상단 메뉴 */
@@ -168,13 +169,13 @@
 
         /* 검색 영역 */
         #search-area {
-            padding: 20px;
+            padding: 22px;
             background: #fff4e5;
             border-bottom: 1px solid #f0dfca;
         }
 
         #search-area h2 {
-            font-size: 19px;
+            font-size: 20px;
             margin-bottom: 12px;
         }
 
@@ -186,10 +187,10 @@
         #keyword {
             flex: 1;
             min-width: 0;
-            padding: 11px;
+            padding: 12px;
             border: 1px solid #d7b99b;
             border-radius: 5px;
-            font-size: 14px;
+            font-size: 15px;
         }
 
         #category {
@@ -200,12 +201,13 @@
         }
 
         #search-button {
-            padding: 10px 20px;
+            padding: 10px 24px;
             border: none;
             border-radius: 5px;
             background: #a66a43;
             color: white;
             cursor: pointer;
+            font-size: 14px;
         }
 
         #search-button:hover {
@@ -215,8 +217,8 @@
         /* 본문 레이아웃 */
         #content {
             display: flex;
-            gap: 20px;
-            padding: 20px;
+            gap: 25px;
+            padding: 25px;
         }
 
         #main-section {
@@ -225,28 +227,29 @@
         }
 
         aside {
-            width: 190px;
+            width: 230px;
             flex-shrink: 0;
         }
 
         /* 동물 목록 */
         .section-title {
-            font-size: 23px;
-            padding-bottom: 12px;
-            margin-bottom: 18px;
+            font-size: 25px;
+            padding-bottom: 14px;
+            margin-bottom: 20px;
             border-bottom: 2px solid #e8b47f;
         }
 
+        /* 카드 크기 확대 */
         .animal-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
         }
 
         .animal-card {
             overflow: hidden;
             border: 1px solid #ead8c5;
-            border-radius: 9px;
+            border-radius: 10px;
             background: white;
             transition: transform 0.2s, box-shadow 0.2s;
         }
@@ -256,43 +259,46 @@
             box-shadow: 0 5px 14px rgba(0,0,0,0.12);
         }
 
+        /* 사진 전체가 보이도록 수정 */
         .animal-card img {
             display: block;
             width: 100%;
-            height: 180px;
-            object-fit: cover;
+            height: 300px;
+            object-fit: contain;
+            background: #fff8ed;
+            padding: 8px;
             transition: transform 0.3s;
         }
 
         .animal-card:hover img {
-            transform: scale(1.04);
+            transform: scale(1.02);
         }
 
         .animal-info {
-            padding: 14px;
+            padding: 18px;
         }
 
         .animal-info h3 {
-            font-size: 18px;
-            margin-bottom: 8px;
+            font-size: 20px;
+            margin-bottom: 10px;
             color: #70452e;
         }
 
         .animal-info p {
-            min-height: 42px;
-            font-size: 13px;
-            line-height: 1.6;
+            min-height: 45px;
+            font-size: 14px;
+            line-height: 1.7;
             color: #777;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
 
         .detail-link {
             display: inline-block;
-            padding: 8px 12px;
+            padding: 9px 14px;
             border-radius: 5px;
             background: #f2b875;
             color: white;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: bold;
         }
 
@@ -304,7 +310,7 @@
         #result-message {
             margin-bottom: 15px;
             color: #9b6138;
-            font-size: 14px;
+            font-size: 15px;
         }
 
         .no-result {
@@ -316,30 +322,30 @@
 
         /* 사이드바 */
         .side-box {
-            padding: 15px;
-            margin-bottom: 18px;
+            padding: 17px;
+            margin-bottom: 20px;
             border: 1px solid #ead8c5;
             border-radius: 8px;
             background: #fffaf4;
         }
 
         .side-box h3 {
-            padding-bottom: 10px;
-            margin-bottom: 10px;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
             border-bottom: 1px solid #ead8c5;
-            font-size: 17px;
+            font-size: 18px;
             color: #70452e;
         }
 
         .side-box p {
-            font-size: 13px;
-            line-height: 1.7;
+            font-size: 14px;
+            line-height: 1.8;
             color: #777;
         }
 
         .side-box li {
-            padding: 7px 0;
-            font-size: 13px;
+            padding: 8px 0;
+            font-size: 14px;
             border-bottom: 1px dashed #ead8c5;
         }
 
@@ -354,15 +360,15 @@
 
         /* 하단 */
         footer {
-            padding: 22px;
+            padding: 25px;
             text-align: center;
             background: #70452e;
             color: white;
-            font-size: 13px;
+            font-size: 14px;
         }
 
-        /* 반응형 */
-        @media (max-width: 700px) {
+        /* 태블릿 */
+        @media (max-width: 900px) {
             #content {
                 flex-direction: column;
             }
@@ -371,19 +377,27 @@
                 width: 100%;
             }
 
-            .animal-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .main-menu > li > a {
-                padding: 14px 12px;
-                font-size: 13px;
+            .animal-card img {
+                height: 280px;
             }
         }
 
-        @media (max-width: 450px) {
+        /* 모바일 */
+        @media (max-width: 600px) {
+            #wrapper {
+                width: 100%;
+            }
+
+            #content {
+                padding: 15px;
+            }
+
             .animal-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .animal-card img {
+                height: 280px;
             }
 
             .search-box {
@@ -395,7 +409,12 @@
             }
 
             header h1 {
-                font-size: 25px;
+                font-size: 27px;
+            }
+
+            .main-menu > li > a {
+                padding: 14px 12px;
+                font-size: 13px;
             }
         }
     </style>
@@ -497,7 +516,7 @@
                 <div class="animal-grid" id="cat-list"></div>
             </section>
 
-            <section id="dogs" style="margin-top:35px;">
+            <section id="dogs" style="margin-top:40px;">
                 <h2 class="section-title">🐶 강아지 소개</h2>
                 <div class="animal-grid" id="dog-list"></div>
             </section>
@@ -549,9 +568,6 @@
 
 <script>
 $(document).ready(function() {
-
-    // 동물 정보
-    // 이미지 주소는 사용자가 보내준 순서대로 적용
 
     const animals = [
         {
@@ -653,40 +669,6 @@ $(document).ready(function() {
     ];
 
     // 동물 카드 생성
-    function showAnimals(list) {
-        $("#cat-list").empty();
-        $("#dog-list").empty();
-
-        if (list.length === 0) {
-            $("#cat-list").html(
-                '<p class="no-result">검색 결과가 없습니다.</p>'
-            );
-            $("#dogs").hide();
-            $("#cats").show();
-            return;
-        }
-
-        let cats = list.filter(function(animal) {
-            return animal.type === "cat";
-        });
-
-        let dogs = list.filter(function(animal) {
-            return animal.type === "dog";
-        });
-
-        cats.forEach(function(animal) {
-            $("#cat-list").append(createCard(animal));
-        });
-
-        dogs.forEach(function(animal) {
-            $("#dog-list").append(createCard(animal));
-        });
-
-        $("#cats").toggle(cats.length > 0);
-        $("#dogs").toggle(dogs.length > 0);
-    }
-
-    // 카드 HTML 생성
     function createCard(animal) {
         return `
             <article class="animal-card" id="animal-${animal.id}">
@@ -714,12 +696,46 @@ $(document).ready(function() {
         `;
     }
 
+    // 동물 목록 표시
+    function showAnimals(list) {
+        $("#cat-list").empty();
+        $("#dog-list").empty();
+
+        const cats = list.filter(function(animal) {
+            return animal.type === "cat";
+        });
+
+        const dogs = list.filter(function(animal) {
+            return animal.type === "dog";
+        });
+
+        if (cats.length === 0 && dogs.length === 0) {
+            $("#cat-list").html(
+                '<p class="no-result">검색 결과가 없습니다.</p>'
+            );
+            $("#cats").show();
+            $("#dogs").hide();
+            return;
+        }
+
+        cats.forEach(function(animal) {
+            $("#cat-list").append(createCard(animal));
+        });
+
+        dogs.forEach(function(animal) {
+            $("#dog-list").append(createCard(animal));
+        });
+
+        $("#cats").toggle(cats.length > 0);
+        $("#dogs").toggle(dogs.length > 0);
+    }
+
     // 검색 기능
     function updateSearch() {
         const keyword = $("#keyword").val().trim().toLowerCase();
         const category = $("#category").val();
 
-        let filtered = animals.filter(function(animal) {
+        const filtered = animals.filter(function(animal) {
             const matchesName =
                 animal.name.toLowerCase().includes(keyword);
 
@@ -761,7 +777,7 @@ $(document).ready(function() {
         }
     });
 
-    // 분류 변경 시 검색
+    // 분류 변경
     $("#category").on("change", function() {
         updateSearch();
     });
