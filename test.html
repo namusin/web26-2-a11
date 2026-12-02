@@ -417,6 +417,143 @@
                 font-size: 13px;
             }
         }
+        
+/* 방문자 게시판 */
+#board {
+    margin: 35px 25px;
+    padding: 25px;
+    border: 1px solid #ead8c5;
+    border-radius: 10px;
+    background: #fffaf4;
+}
+
+#board h2 {
+    font-size: 25px;
+    color: #70452e;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #e8b47f;
+}
+
+#board-form {
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    background: #fff1dc;
+}
+
+#board-form label {
+    display: block;
+    margin: 12px 0 7px;
+    font-weight: bold;
+    color: #70452e;
+}
+
+#board-form input,
+#board-form select,
+#board-form textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d7b99b;
+    border-radius: 5px;
+    font-size: 14px;
+    background: white;
+}
+
+#board-form textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+#board-submit {
+    margin-top: 15px;
+    padding: 11px 22px;
+    border: none;
+    border-radius: 5px;
+    background: #a66a43;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#board-submit:hover {
+    background: #70452e;
+}
+
+#post-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.post-item {
+    padding: 18px;
+    border: 1px solid #ead8c5;
+    border-radius: 8px;
+    background: white;
+}
+
+.post-item h3 {
+    margin-bottom: 10px;
+    color: #70452e;
+    font-size: 18px;
+}
+
+.post-category {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 5px 9px;
+    border-radius: 5px;
+    background: #f6d2a8;
+    color: #70452e;
+    font-size: 12px;
+}
+
+.post-content {
+    margin: 10px 0;
+    line-height: 1.7;
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.post-date {
+    margin-top: 12px;
+    color: #999;
+    font-size: 12px;
+}
+
+.delete-post {
+    float: right;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 5px;
+    background: #c96b58;
+    color: white;
+    cursor: pointer;
+}
+
+.delete-post:hover {
+    background: #a83e31;
+}
+
+.empty-board {
+    padding: 30px;
+    text-align: center;
+    color: #999;
+    background: white;
+    border: 1px dashed #d7b99b;
+    border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+    #board {
+        margin: 20px 15px;
+        padding: 15px;
+    }
+}
+
     </style>
 </head>
 
@@ -559,6 +696,61 @@
         </aside>
 
     </div>
+    
+<!-- 방문자 게시판 -->
+<section id="board">
+
+    <h2>📝 방문자 게시판</h2>
+
+    <p style="margin-bottom:20px; color:#777; font-size:14px;">
+        반려동물에 관한 이야기나 궁금한 점을 자유롭게 남겨보세요!
+    </p>
+
+    <form id="board-form">
+
+        <label for="post-category">동물 종류</label>
+        <select id="post-category" required>
+            <option value="">동물을 선택하세요</option>
+            <option value="cat">고양이</option>
+            <option value="dog">강아지</option>
+        </select>
+
+        <label for="post-breed">품종</label>
+        <select id="post-breed" required disabled>
+            <option value="">먼저 동물 종류를 선택하세요</option>
+        </select>
+
+        <label for="post-title">제목</label>
+        <input
+            type="text"
+            id="post-title"
+            placeholder="게시글 제목을 입력하세요."
+            maxlength="50"
+            required
+        >
+
+        <label for="post-content">내용</label>
+        <textarea
+            id="post-content"
+            placeholder="반려동물에 관한 이야기를 작성해 주세요."
+            maxlength="1000"
+            required
+        ></textarea>
+
+        <button type="submit" id="board-submit">
+            게시글 등록
+        </button>
+
+    </form>
+
+    <h3 style="margin-bottom:15px; color:#70452e;">
+        등록된 게시글
+    </h3>
+
+    <div id="post-list"></div>
+
+</section>
+
 
     <footer>
         <p>반려동물 소개마당 | 고양이와 강아지를 사랑하는 공간</p>
