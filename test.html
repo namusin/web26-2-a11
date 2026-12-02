@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -148,7 +149,7 @@ section {
 #search-area {
     display: flex;
     gap: 10px;
-    margin-bottom: 25px;
+    margin-bottom: 30px;
 }
 
 #search-category,
@@ -235,7 +236,7 @@ section {
 
 /* 사이드바 */
 aside {
-    width: 230px;
+    width: 250px;
     flex-shrink: 0;
     background: #fff4e7;
     padding: 20px;
@@ -252,17 +253,29 @@ aside h2 {
 }
 
 aside h3 {
-    margin: 15px 0 8px;
+    margin: 22px 0 10px;
     color: #8d542c;
+    font-size: 18px;
+}
+
+aside p {
+    line-height: 1.8;
+    font-size: 14px;
 }
 
 aside li {
     margin: 9px 0;
+    font-size: 14px;
 }
 
 aside a:hover {
     color: #e88945;
     text-decoration: underline;
+}
+
+.sidebar-intro {
+    padding-bottom: 18px;
+    border-bottom: 1px solid #efd6bd;
 }
 
 /* 게시판 */
@@ -431,6 +444,10 @@ footer {
         flex-wrap: wrap;
     }
 
+    #search-category {
+        width: 100%;
+    }
+
     #search-keyword {
         flex-basis: 100%;
     }
@@ -456,7 +473,6 @@ footer {
     <!-- 메뉴 -->
     <nav>
         <ul id="main-menu">
-            <li><a href="#home">홈</a></li>
 
             <li><a href="#cats">고양이</a></li>
 
@@ -466,11 +482,14 @@ footer {
                 <a href="#">더 많은 정보 ▼</a>
 
                 <ul class="sub-menu">
+
                     <li>
                         <a href="#">고양이 ▶</a>
+
                         <ul class="sub-menu">
                             <li>
                                 <a href="#">고양이 품종 ▶</a>
+
                                 <ul class="sub-menu">
                                     <li><a href="https://ko.wikipedia.org/wiki/먼치킨_(고양이)" target="_blank">먼치킨</a></li>
                                     <li><a href="https://ko.wikipedia.org/wiki/페르시안" target="_blank">페르시안</a></li>
@@ -485,9 +504,11 @@ footer {
 
                     <li>
                         <a href="#">강아지 ▶</a>
+
                         <ul class="sub-menu">
                             <li>
                                 <a href="#">강아지 품종 ▶</a>
+
                                 <ul class="sub-menu">
                                     <li><a href="https://ko.wikipedia.org/wiki/골든_리트리버" target="_blank">골든 리트리버</a></li>
                                     <li><a href="https://ko.wikipedia.org/wiki/푸들" target="_blank">푸들</a></li>
@@ -499,6 +520,7 @@ footer {
                             </li>
                         </ul>
                     </li>
+
                 </ul>
             </li>
         </ul>
@@ -507,149 +529,251 @@ footer {
     <!-- 메인 콘텐츠 -->
     <div id="content">
 
-        <main id="home">
+        <main>
 
-            <section>
-                <h2 class="section-title">반려동물 소개</h2>
-                <p>
-                    고양이와 강아지는 사람들에게 사랑받는 대표적인 반려동물입니다.
-                    아래에서 다양한 품종의 특징을 확인해 보세요.
-                </p>
-            </section>
+            <!-- 검색 영역 -->
+            <div id="search-area">
+
+                <select id="search-category">
+                    <option value="all">전체 동물</option>
+                    <option value="cat">고양이</option>
+                    <option value="dog">강아지</option>
+                </select>
+
+                <input
+                    type="text"
+                    id="search-keyword"
+                    placeholder="품종이나 특징을 검색하세요."
+                >
+
+                <button type="button" id="search-button">
+                    검색
+                </button>
+
+            </div>
 
             <!-- 고양이 -->
             <section id="cats">
+
                 <h2 class="section-title">🐱 고양이 품종</h2>
 
                 <div class="animal-grid">
 
                     <article class="animal-card" id="munchkin">
-                        <img src="https://loremflickr.com/600/400/munchkin,cat" alt="먼치킨 고양이">
+
+                        <img
+                            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Longhairedmunchkin.jpg/250px-Longhairedmunchkin.jpg"
+                            alt="먼치킨 고양이"
+                        >
+
                         <div class="animal-info">
                             <h3>먼치킨</h3>
                             <p>짧은 다리가 특징인 고양이입니다. 활발하고 호기심이 많습니다.</p>
                             <a href="https://ko.wikipedia.org/wiki/먼치킨_(고양이)" target="_blank">자세히 보기</a>
                         </div>
+
                     </article>
 
                     <article class="animal-card" id="persian">
-                        <img src="https://loremflickr.com/600/400/persian,cat" alt="페르시안 고양이">
+
+                        <img
+                            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/White_Persian_Cat.jpg/250px-White_Persian_Cat.jpg"
+                            alt="페르시안 고양이"
+                        >
+
                         <div class="animal-info">
                             <h3>페르시안</h3>
                             <p>풍성하고 긴 털과 둥근 얼굴이 특징이며 차분한 성격을 가지고 있습니다.</p>
                             <a href="https://ko.wikipedia.org/wiki/페르시안" target="_blank">자세히 보기</a>
                         </div>
+
                     </article>
 
                     <article class="animal-card" id="russianblue">
-                        <img src="https://loremflickr.com/600/400/russianblue,cat" alt="러시안 블루 고양이">
+
+                        <img
+                            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Russian_blue.jpg/250px-Russian_blue.jpg"
+                            alt="러시안 블루 고양이"
+                        >
+
                         <div class="animal-info">
                             <h3>러시안 블루</h3>
                             <p>은빛이 도는 회색 털과 초록색 눈이 특징인 고양이입니다.</p>
                             <a href="https://ko.wikipedia.org/wiki/러시안_블루" target="_blank">자세히 보기</a>
                         </div>
+
                     </article>
 
                     <article class="animal-card" id="siamese">
-                        <img src="https://loremflickr.com/600/400/siamese,cat" alt="샴 고양이">
+
+                        <img
+                            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Siam_lilacpoint.jpg/250px-Siam_lilacpoint.jpg"
+                            alt="샴 고양이"
+                        >
+
                         <div class="animal-info">
                             <h3>샴</h3>
                             <p>푸른 눈과 얼굴, 귀, 발끝의 짙은 색이 특징입니다. 사람을 잘 따릅니다.</p>
                             <a href="https://ko.wikipedia.org/wiki/샴고양이" target="_blank">자세히 보기</a>
                         </div>
+
                     </article>
 
                     <article class="animal-card" id="scottishfold">
-                        <img src="https://loremflickr.com/600/400/scottishfold,cat" alt="스코티시 폴드 고양이">
+
+                        <img
+                            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Adult_Scottish_Fold.jpg/250px-Adult_Scottish_Fold.jpg"
+                            alt="스코티시 폴드 고양이"
+                        >
+
                         <div class="animal-info">
                             <h3>스코티시 폴드</h3>
                             <p>앞으로 접힌 귀가 특징이며 둥근 얼굴을 가지고 있습니다.</p>
                             <a href="https://ko.wikipedia.org/wiki/스코티시_폴드" target="_blank">자세히 보기</a>
                         </div>
+
                     </article>
 
                     <article class="animal-card" id="bengal">
-                        <img src="https://loremflickr.com/600/400/bengal,cat" alt="벵갈 고양이">
+
+                        <img
+                            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Paintedcats_Red_Star_standing.jpg/250px-Paintedcats_Red_Star_standing.jpg"
+                            alt="벵갈 고양이"
+                        >
+
                         <div class="animal-info">
                             <h3>벵갈</h3>
                             <p>표범을 닮은 무늬가 특징이며 활동량이 많고 호기심이 풍부합니다.</p>
                             <a href="https://ko.wikipedia.org/wiki/벵갈고양이" target="_blank">자세히 보기</a>
                         </div>
+
                     </article>
 
                 </div>
+
             </section>
 
             <!-- 강아지 -->
             <section id="dogs">
+
                 <h2 class="section-title">🐶 강아지 품종</h2>
 
                 <div class="animal-grid">
 
                     <article class="animal-card" id="golden">
-                        <img src="https://loremflickr.com/600/400/goldenretriever,dog" alt="골든 리트리버">
+
+                        <img
+                            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Golden_retriever.jpg/250px-Golden_retriever.jpg"
+                            alt="골든 리트리버"
+                        >
+
                         <div class="animal-info">
                             <h3>골든 리트리버</h3>
                             <p>온순하고 친근한 성격으로 잘 알려져 있으며 가족과 잘 어울립니다.</p>
                             <a href="https://ko.wikipedia.org/wiki/골든_리트리버" target="_blank">자세히 보기</a>
                         </div>
+
                     </article>
 
                     <article class="animal-card" id="poodle">
-                        <img src="https://loremflickr.com/600/400/poodle,dog" alt="푸들">
+
+                        <img
+                            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Dog_at_Marymoor_Park_%283618929472%29.jpg/250px-Dog_at_Marymoor_Park_%283618929472%29.jpg"
+                            alt="푸들"
+                        >
+
                         <div class="animal-info">
                             <h3>푸들</h3>
                             <p>영리하고 학습 능력이 뛰어나며 곱슬곱슬한 털이 특징입니다.</p>
                             <a href="https://ko.wikipedia.org/wiki/푸들" target="_blank">자세히 보기</a>
                         </div>
+
                     </article>
 
                     <article class="animal-card" id="pomeranian">
-                        <img src="https://loremflickr.com/600/400/pomeranian,dog" alt="포메라니안">
+
+                        <img
+                            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Pomeranian_600.jpg/250px-Pomeranian_600.jpg"
+                            alt="포메라니안"
+                        >
+
                         <div class="animal-info">
                             <h3>포메라니안</h3>
                             <p>풍성한 털과 작은 체구가 특징이며 활발하고 당당한 성격입니다.</p>
                             <a href="https://ko.wikipedia.org/wiki/포메라니안" target="_blank">자세히 보기</a>
                         </div>
+
                     </article>
 
                     <article class="animal-card" id="maltese">
-                        <img src="https://loremflickr.com/600/400/maltese,dog" alt="말티즈">
+
+                        <img
+                            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Maltese_600.jpg/250px-Maltese_600.jpg"
+                            alt="말티즈"
+                        >
+
                         <div class="animal-info">
                             <h3>말티즈</h3>
                             <p>하얗고 부드러운 털을 가지고 있으며 애교가 많은 소형견입니다.</p>
                             <a href="https://ko.wikipedia.org/wiki/말티즈" target="_blank">자세히 보기</a>
                         </div>
+
                     </article>
 
                     <article class="animal-card" id="shiba">
-                        <img src="https://loremflickr.com/600/400/shibainu,dog" alt="시바견">
+
+                        <img
+                            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Pride_of_Pets_Dog_Show%2C_2011_%286271388774%29.jpg/250px-Pride_of_Pets_Dog_Show%2C_2011_%286271388774%29.jpg"
+                            alt="시바견"
+                        >
+
                         <div class="animal-info">
                             <h3>시바견</h3>
                             <p>일본 원산의 견종으로 독립심이 강하고 충성심이 있습니다.</p>
                             <a href="https://ko.wikipedia.org/wiki/시바견" target="_blank">자세히 보기</a>
                         </div>
+
                     </article>
 
                     <article class="animal-card" id="bichon">
-                        <img src="https://loremflickr.com/600/400/bichonfrise,dog" alt="비숑 프리제">
+
+                        <img
+                            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Bichon_Fris%C3%A9_-_studdogbichon.jpg/250px-Bichon_Fris%C3%A9_-_studdogbichon.jpg"
+                            alt="비숑 프리제"
+                        >
+
                         <div class="animal-info">
                             <h3>비숑 프리제</h3>
                             <p>솜사탕처럼 풍성한 흰 털이 특징이며 밝고 사교적인 성격입니다.</p>
                             <a href="https://ko.wikipedia.org/wiki/비숑_프리제" target="_blank">자세히 보기</a>
                         </div>
+
                     </article>
 
                 </div>
+
             </section>
 
         </main>
 
         <!-- 사이드바 -->
         <aside>
-            <h2>품종 바로가기</h2>
 
-            <h3>🐱 고양이</h3>
+            <!-- 반려동물 소개 -->
+            <div class="sidebar-intro">
+
+                <h2>반려동물 소개</h2>
+
+                <p>
+                    고양이와 강아지는 사람들에게 사랑받는 대표적인 반려동물입니다.
+                    다양한 품종의 특징을 확인하고 자신이 좋아하는 반려동물을 찾아보세요!
+                </p>
+
+            </div>
+
+            <!-- 고양이 품종 -->
+            <h3>🐱 고양이 / 품종</h3>
+
             <ul>
                 <li><a href="#munchkin">먼치킨</a></li>
                 <li><a href="#persian">페르시안</a></li>
@@ -659,7 +783,9 @@ footer {
                 <li><a href="#bengal">벵갈</a></li>
             </ul>
 
-            <h3>🐶 강아지</h3>
+            <!-- 강아지 품종 -->
+            <h3>🐶 강아지 / 품종</h3>
+
             <ul>
                 <li><a href="#golden">골든 리트리버</a></li>
                 <li><a href="#poodle">푸들</a></li>
@@ -668,17 +794,20 @@ footer {
                 <li><a href="#shiba">시바견</a></li>
                 <li><a href="#bichon">비숑 프리제</a></li>
             </ul>
+
         </aside>
 
     </div>
 
     <!-- 방문자 게시판 -->
     <section id="board">
+
         <h2>🐾 방문자 게시판</h2>
 
         <form id="board-form">
 
             <label for="post-category">동물 종류</label>
+
             <select id="post-category" required>
                 <option value="">동물 종류를 선택하세요</option>
                 <option value="cat">고양이</option>
@@ -686,23 +815,32 @@ footer {
             </select>
 
             <label for="post-breed">품종</label>
+
             <select id="post-breed" required disabled>
                 <option value="">먼저 동물 종류를 선택하세요</option>
             </select>
 
             <label for="post-content">내용</label>
-            <textarea id="post-content"
-                placeholder="반려동물에 대한 이야기를 작성해 주세요."
-                required></textarea>
 
-            <button type="submit" id="board-submit">게시글 등록</button>
+            <textarea
+                id="post-content"
+                placeholder="반려동물에 대한 이야기를 작성해 주세요."
+                required
+            ></textarea>
+
+            <button type="submit" id="board-submit">
+                게시글 등록
+            </button>
 
         </form>
 
         <h3 style="margin-bottom:15px;">등록된 게시글</h3>
+
         <div id="post-list"></div>
+
     </section>
 
+    <!-- 푸터 -->
     <footer>
         <p>반려동물 소개마당 | 고양이와 강아지를 사랑하는 공간</p>
     </footer>
@@ -715,39 +853,56 @@ $(document).ready(function() {
     /* 메뉴 마우스 오버 */
     $("#main-menu > li").hover(
         function() {
-            $(this).children(".sub-menu").first().stop(true, true).fadeIn(150);
+            $(this).children(".sub-menu").first()
+                .stop(true, true).fadeIn(150);
         },
         function() {
-            $(this).children(".sub-menu").first().stop(true, true).fadeOut(150);
+            $(this).children(".sub-menu").first()
+                .stop(true, true).fadeOut(150);
         }
     );
 
     $(".sub-menu > li").hover(
         function() {
-            $(this).children(".sub-menu").first().stop(true, true).fadeIn(150);
+            $(this).children(".sub-menu").first()
+                .stop(true, true).fadeIn(150);
         },
         function() {
-            $(this).children(".sub-menu").first().stop(true, true).fadeOut(150);
+            $(this).children(".sub-menu").first()
+                .stop(true, true).fadeOut(150);
         }
     );
 
     /* 검색 기능 */
-    $("#search-button").on("click", function() {
-        const keyword = $("#search-keyword").val().trim().toLowerCase();
+    function searchAnimals() {
+
+        const keyword = $("#search-keyword")
+            .val().trim().toLowerCase();
+
         const category = $("#search-category").val();
 
         $(".animal-card").each(function() {
+
             const card = $(this);
-            const name = card.find("h3").text().toLowerCase();
-            const description = card.find("p").text().toLowerCase();
+
+            const name = card.find("h3")
+                .text().toLowerCase();
+
+            const description = card.find("p")
+                .text().toLowerCase();
 
             const isCat = card.closest("#cats").length > 0;
             const isDog = card.closest("#dogs").length > 0;
 
             let categoryMatch = true;
 
-            if (category === "cat") categoryMatch = isCat;
-            if (category === "dog") categoryMatch = isDog;
+            if (category === "cat") {
+                categoryMatch = isCat;
+            }
+
+            if (category === "dog") {
+                categoryMatch = isDog;
+            }
 
             const keywordMatch =
                 name.includes(keyword) ||
@@ -755,16 +910,21 @@ $(document).ready(function() {
 
             card.toggle(categoryMatch && keywordMatch);
         });
-    });
+    }
+
+    $("#search-button").on("click", searchAnimals);
 
     $("#search-keyword").on("keyup", function(event) {
         if (event.key === "Enter") {
-            $("#search-button").click();
+            searchAnimals();
         }
     });
 
+    $("#search-category").on("change", searchAnimals);
+
     /* 게시판 품종 목록 */
     const breedList = {
+
         cat: [
             "먼치킨",
             "페르시안",
@@ -773,6 +933,7 @@ $(document).ready(function() {
             "스코티시 폴드",
             "벵갈"
         ],
+
         dog: [
             "골든 리트리버",
             "푸들",
@@ -781,42 +942,65 @@ $(document).ready(function() {
             "시바견",
             "비숑 프리제"
         ]
+
     };
 
     /* 저장된 게시글 불러오기 */
     let posts = [];
 
     try {
-        posts = JSON.parse(localStorage.getItem("petBoardPosts")) || [];
+
+        posts = JSON.parse(
+            localStorage.getItem("petBoardPosts")
+        ) || [];
 
         if (!Array.isArray(posts)) {
             posts = [];
         }
+
     } catch (error) {
+
         posts = [];
+
     }
 
     /* 게시글 저장 */
     function savePosts() {
+
         try {
-            localStorage.setItem("petBoardPosts", JSON.stringify(posts));
+
+            localStorage.setItem(
+                "petBoardPosts",
+                JSON.stringify(posts)
+            );
+
         } catch (error) {
-            alert("게시글을 저장할 수 없습니다. 브라우저 저장 공간을 확인해 주세요.");
+
+            alert(
+                "게시글을 저장할 수 없습니다. 브라우저 저장 공간을 확인해 주세요."
+            );
+
         }
+
     }
 
     /* 동물 종류 선택 시 품종 변경 */
     $("#post-category").on("change", function() {
+
         const category = $(this).val();
+
         const breedSelect = $("#post-breed");
 
         breedSelect.empty();
 
         if (!category) {
+
             breedSelect.append(
                 '<option value="">먼저 동물 종류를 선택하세요</option>'
             );
+
             breedSelect.prop("disabled", true);
+
             return;
         }
 
@@ -825,67 +1009,94 @@ $(document).ready(function() {
         );
 
         breedList[category].forEach(function(breed) {
+
             $("<option>")
                 .val(breed)
                 .text(breed)
                 .appendTo(breedSelect);
+
         });
 
         breedSelect.prop("disabled", false);
+
     });
 
     /* 게시글 등록 */
     $("#board-form").on("submit", function(event) {
+
         event.preventDefault();
 
         const category = $("#post-category").val();
+
         const breed = $("#post-breed").val();
+
         const content = $("#post-content").val().trim();
 
         if (!category || !breed || !content) {
-            alert("동물 종류, 품종, 내용을 모두 입력해 주세요.");
+
+            alert(
+                "동물 종류, 품종, 내용을 모두 입력해 주세요."
+            );
+
             return;
         }
 
-        const categoryName = category === "cat" ? "고양이" : "강아지";
+        const categoryName =
+            category === "cat" ? "고양이" : "강아지";
 
         const newPost = {
-            id: Date.now().toString() + Math.random().toString(16).slice(2),
+
+            id: Date.now().toString() +
+                Math.random().toString(16).slice(2),
+
             category: categoryName,
+
             breed: breed,
+
             content: content,
+
             date: new Date().toLocaleString("ko-KR")
+
         };
 
         posts.unshift(newPost);
 
         savePosts();
+
         showPosts();
 
         $("#board-form")[0].reset();
 
         $("#post-breed")
             .prop("disabled", true)
-            .html('<option value="">먼저 동물 종류를 선택하세요</option>');
+            .html(
+                '<option value="">먼저 동물 종류를 선택하세요</option>'
+            );
 
         alert("게시글이 등록되었습니다!");
+
     });
 
     /* 게시글 화면에 출력 */
     function showPosts() {
+
         const postList = $("#post-list");
 
         postList.empty();
 
         if (posts.length === 0) {
+
             postList.html(
                 '<div class="empty-board">아직 등록된 게시글이 없습니다.</div>'
             );
+
             return;
         }
 
         posts.forEach(function(post) {
-            const postItem = $("<article>").addClass("post-item");
+
+            const postItem = $("<article>")
+                .addClass("post-item");
 
             const deleteButton = $("<button>")
                 .addClass("delete-post")
@@ -911,28 +1122,39 @@ $(document).ready(function() {
             postItem.append(date);
 
             postList.append(postItem);
+
         });
+
     }
 
     /* 게시글 삭제 */
-    $("#post-list").on("click", ".delete-post", function() {
-        const postId = $(this).attr("data-id");
+    $("#post-list").on(
+        "click",
+        ".delete-post",
+        function() {
 
-        const confirmed = confirm("정말 이 게시글을 삭제하시겠습니까?");
+            const postId = $(this).attr("data-id");
 
-        if (!confirmed) {
-            return;
+            const confirmed = confirm(
+                "정말 이 게시글을 삭제하시겠습니까?"
+            );
+
+            if (!confirmed) {
+                return;
+            }
+
+            posts = posts.filter(function(post) {
+                return post.id !== postId;
+            });
+
+            savePosts();
+
+            showPosts();
+
+            alert("게시글이 삭제되었습니다.");
+
         }
-
-        posts = posts.filter(function(post) {
-            return post.id !== postId;
-        });
-
-        savePosts();
-        showPosts();
-
-        alert("게시글이 삭제되었습니다.");
-    });
+    );
 
     /* 페이지를 처음 열었을 때 저장된 게시글 출력 */
     showPosts();
