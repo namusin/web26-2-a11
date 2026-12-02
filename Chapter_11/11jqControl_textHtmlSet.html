@@ -5,6 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>jQuery Basic</title>
+    <script src="https://code.jquery.com/jquery-3.6.4.js"></script>
+    <script>
+    $(document).ready(function() {
+        // 내부 객체를 변경합니다.
+        $('h1:nth-child(1)').text('<a href="#">text()</a>');
+        $('h1:nth-child(2)').html('<a href="#">html()</a>');
+    });
+    </script>
     
 </head>
 
