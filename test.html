@@ -1,484 +1,327 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>반려동물 소개마당</title>
-
-    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: '맑은 고딕', 'Malgun Gothic', sans-serif;
-        }
-
-        body {
-            background: #fff8ed;
-            color: #49372b;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        li {
-            list-style: none;
-        }
-
-        /* 전체 사이트 너비 확대 */
-        #wrapper {
-            width: 95%;
-            max-width: 1400px;
-            margin: 0 auto;
-            background: white;
-            min-height: 100vh;
-            box-shadow: 0 0 15px rgba(0,0,0,0.08);
-        }
-
-        /* 상단 제목 */
-        header {
-            padding: 40px 20px;
-            text-align: center;
-            background: #f6b66b;
-            color: white;
-        }
-
-        header h1 {
-            font-size: 34px;
-            margin-bottom: 10px;
-        }
-
-        header p {
-            font-size: 15px;
-        }
-
-        /* 상단 메뉴 */
-        nav {
-            background: #70452e;
-            color: white;
-            height: 48px;
-            position: relative;
-            z-index: 100;
-        }
-
-        .main-menu {
-            display: flex;
-            height: 48px;
-        }
-
-        .main-menu > li {
-            position: relative;
-        }
-
-        .main-menu > li > a {
-            display: block;
-            padding: 14px 22px;
-            font-weight: bold;
-        }
-
-        .main-menu > li:hover > a {
-            background: #a66a43;
-        }
-
-        /* 2단계 메뉴 */
-        .outer-menu {
-            display: none;
-            position: absolute;
-            top: 48px;
-            left: 0;
-            width: 160px;
-            background: #fff1dc;
-            color: #49372b;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-        }
-
-        .main-menu > li:hover > .outer-menu {
-            display: block;
-        }
-
-        .outer-menu > li {
-            position: relative;
-        }
-
-        .outer-menu > li > a {
-            display: block;
-            padding: 12px 15px;
-        }
-
-        .outer-menu > li:hover > a {
-            background: #f6d2a8;
-        }
-
-        /* 3단계 메뉴 */
-        .inner-menu {
-            display: none;
-            position: absolute;
-            top: 0;
-            left: 160px;
-            width: 175px;
-            background: #fff8ed;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-        }
-
-        .outer-menu > li:hover > .inner-menu {
-            display: block;
-        }
-
-        .inner-menu > li {
-            position: relative;
-        }
-
-        .inner-menu > li > a {
-            display: block;
-            padding: 12px 15px;
-        }
-
-        .inner-menu > li:hover > a {
-            background: #f6d2a8;
-        }
-
-        /* 품종 목록 */
-        .third-menu {
-            display: none;
-            position: absolute;
-            top: 0;
-            left: 175px;
-            width: 190px;
-            background: #fff1dc;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-        }
-
-        .inner-menu > li:hover > .third-menu {
-            display: block;
-        }
-
-        .third-menu a {
-            display: block;
-            padding: 10px 13px;
-            font-size: 14px;
-        }
-
-        .third-menu a:hover {
-            background: #f6d2a8;
-        }
-
-        /* 검색 영역 */
-        #search-area {
-            padding: 22px;
-            background: #fff4e5;
-            border-bottom: 1px solid #f0dfca;
-        }
-
-        #search-area h2 {
-            font-size: 20px;
-            margin-bottom: 12px;
-        }
-
-        .search-box {
-            display: flex;
-            gap: 8px;
-        }
-
-        #keyword {
-            flex: 1;
-            min-width: 0;
-            padding: 12px;
-            border: 1px solid #d7b99b;
-            border-radius: 5px;
-            font-size: 15px;
-        }
-
-        #category {
-            padding: 10px;
-            border: 1px solid #d7b99b;
-            border-radius: 5px;
-            background: white;
-        }
-
-        #search-button {
-            padding: 10px 24px;
-            border: none;
-            border-radius: 5px;
-            background: #a66a43;
-            color: white;
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        #search-button:hover {
-            background: #70452e;
-        }
-
-        /* 본문 레이아웃 */
-        #content {
-            display: flex;
-            gap: 25px;
-            padding: 25px;
-        }
-
-        #main-section {
-            flex: 1;
-            min-width: 0;
-        }
-
-        aside {
-            width: 230px;
-            flex-shrink: 0;
-        }
-
-        /* 동물 목록 */
-        .section-title {
-            font-size: 25px;
-            padding-bottom: 14px;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #e8b47f;
-        }
-
-        /* 카드 크기 확대 */
-        .animal-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 24px;
-        }
-
-        .animal-card {
-            overflow: hidden;
-            border: 1px solid #ead8c5;
-            border-radius: 10px;
-            background: white;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .animal-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 5px 14px rgba(0,0,0,0.12);
-        }
-
-        /* 사진 전체가 보이도록 수정 */
-        .animal-card img {
-            display: block;
-            width: 100%;
-            height: 300px;
-            object-fit: contain;
-            background: #fff8ed;
-            padding: 8px;
-            transition: transform 0.3s;
-        }
-
-        .animal-card:hover img {
-            transform: scale(1.02);
-        }
-
-        .animal-info {
-            padding: 18px;
-        }
-
-        .animal-info h3 {
-            font-size: 20px;
-            margin-bottom: 10px;
-            color: #70452e;
-        }
-
-        .animal-info p {
-            min-height: 45px;
-            font-size: 14px;
-            line-height: 1.7;
-            color: #777;
-            margin-bottom: 14px;
-        }
-
-        .detail-link {
-            display: inline-block;
-            padding: 9px 14px;
-            border-radius: 5px;
-            background: #f2b875;
-            color: white;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .detail-link:hover {
-            background: #a66a43;
-        }
-
-        /* 검색 결과 */
-        #result-message {
-            margin-bottom: 15px;
-            color: #9b6138;
-            font-size: 15px;
-        }
-
-        .no-result {
-            padding: 35px 10px;
-            text-align: center;
-            color: #888;
-            grid-column: 1 / -1;
-        }
-
-        /* 사이드바 */
-        .side-box {
-            padding: 17px;
-            margin-bottom: 20px;
-            border: 1px solid #ead8c5;
-            border-radius: 8px;
-            background: #fffaf4;
-        }
-
-        .side-box h3 {
-            padding-bottom: 12px;
-            margin-bottom: 12px;
-            border-bottom: 1px solid #ead8c5;
-            font-size: 18px;
-            color: #70452e;
-        }
-
-        .side-box p {
-            font-size: 14px;
-            line-height: 1.8;
-            color: #777;
-        }
-
-        .side-box li {
-            padding: 8px 0;
-            font-size: 14px;
-            border-bottom: 1px dashed #ead8c5;
-        }
-
-        .side-box li:last-child {
-            border-bottom: none;
-        }
-
-        .side-box a:hover {
-            color: #c27b3e;
-            text-decoration: underline;
-        }
-
-        /* 하단 */
-        footer {
-            padding: 25px;
-            text-align: center;
-            background: #70452e;
-            color: white;
-            font-size: 14px;
-        }
-
-        /* 태블릿 */
-        @media (max-width: 900px) {
-            #content {
-                flex-direction: column;
-            }
-
-            aside {
-                width: 100%;
-            }
-
-            .animal-card img {
-                height: 280px;
-            }
-        }
-
-        /* 모바일 */
-        @media (max-width: 600px) {
-            #wrapper {
-                width: 100%;
-            }
-
-            #content {
-                padding: 15px;
-            }
-
-            .animal-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .animal-card img {
-                height: 280px;
-            }
-
-            .search-box {
-                flex-wrap: wrap;
-            }
-
-            #keyword {
-                flex-basis: 100%;
-            }
-
-            header h1 {
-                font-size: 27px;
-            }
-
-            .main-menu > li > a {
-                padding: 14px 12px;
-                font-size: 13px;
-            }
-        }
-        
-/* 방문자 게시판 */
-#board {
-    margin: 35px 25px;
-    padding: 25px;
-    border: 1px solid #ead8c5;
-    border-radius: 10px;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>반려동물 소개마당</title>
+
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: '맑은 고딕', sans-serif;
+    background: #fff8ed;
+    color: #493323;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+li {
+    list-style: none;
+}
+
+#wrapper {
+    width: 95%;
+    max-width: 1400px;
+    margin: 0 auto;
+    background: white;
+    min-height: 100vh;
+    box-shadow: 0 0 15px rgba(0,0,0,0.08);
+}
+
+/* 헤더 */
+header {
+    background: #f4a261;
+    padding: 30px;
+    text-align: center;
+    color: white;
+}
+
+header h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+/* 상단 메뉴 */
+nav {
+    background: #e88945;
+}
+
+#main-menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#main-menu > li {
+    position: relative;
+}
+
+#main-menu > li > a {
+    display: block;
+    padding: 18px 30px;
+    color: white;
+    font-weight: bold;
+}
+
+#main-menu > li:hover {
+    background: #cf7131;
+}
+
+.sub-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 180px;
+    background: #fff1df;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.sub-menu li {
+    position: relative;
+}
+
+.sub-menu a {
+    display: block;
+    padding: 12px 15px;
+    color: #493323;
+}
+
+.sub-menu a:hover {
+    background: #ffd6ad;
+}
+
+/* 2단계 메뉴 */
+.sub-menu .sub-menu {
+    top: 0;
+    left: 100%;
+}
+
+/* 3단계 메뉴 */
+.sub-menu .sub-menu .sub-menu {
+    top: 0;
+    left: 100%;
+    width: 180px;
+}
+
+/* 콘텐츠 영역 */
+#content {
+    display: flex;
+    gap: 25px;
+    padding: 30px;
+    align-items: flex-start;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+}
+
+section {
+    margin-bottom: 40px;
+}
+
+.section-title {
+    font-size: 25px;
+    color: #b7652c;
+    border-bottom: 3px solid #f4a261;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+/* 검색 */
+#search-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+#search-category,
+#search-keyword,
+#search-button {
+    padding: 12px;
+    border: 1px solid #e5c6a5;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+#search-keyword {
+    flex: 1;
+    min-width: 0;
+}
+
+#search-button {
+    background: #e88945;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#search-button:hover {
+    background: #c96d2e;
+}
+
+/* 동물 카드 */
+.animal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.animal-card {
+    border: 1px solid #f0d6ba;
+    border-radius: 12px;
+    overflow: hidden;
     background: #fffaf4;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.animal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+}
+
+.animal-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    background: #fff8ed;
+    padding: 8px;
+}
+
+.animal-info {
+    padding: 18px;
+}
+
+.animal-info h3 {
+    color: #b7652c;
+    margin-bottom: 10px;
+    font-size: 21px;
+}
+
+.animal-info p {
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.animal-info a {
+    display: inline-block;
+    background: #f4a261;
+    color: white;
+    padding: 9px 15px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.animal-info a:hover {
+    background: #cf7131;
+}
+
+/* 사이드바 */
+aside {
+    width: 230px;
+    flex-shrink: 0;
+    background: #fff4e7;
+    padding: 20px;
+    border-radius: 10px;
+    height: fit-content;
+}
+
+aside h2 {
+    color: #b7652c;
+    font-size: 21px;
+    border-bottom: 2px solid #f4a261;
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+}
+
+aside h3 {
+    margin: 15px 0 8px;
+    color: #8d542c;
+}
+
+aside li {
+    margin: 9px 0;
+}
+
+aside a:hover {
+    color: #e88945;
+    text-decoration: underline;
+}
+
+/* 게시판 */
+#board {
+    margin: 30px;
+    padding: 25px;
+    background: #fff8ef;
+    border: 1px solid #f0d6ba;
+    border-radius: 12px;
 }
 
 #board h2 {
-    font-size: 25px;
-    color: #70452e;
-    padding-bottom: 15px;
+    color: #b7652c;
+    font-size: 26px;
+    border-bottom: 3px solid #f4a261;
+    padding-bottom: 12px;
     margin-bottom: 20px;
-    border-bottom: 2px solid #e8b47f;
 }
 
 #board-form {
-    padding: 20px;
-    margin-bottom: 25px;
-    border-radius: 8px;
-    background: #fff1dc;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 30px;
 }
 
 #board-form label {
-    display: block;
-    margin: 12px 0 7px;
     font-weight: bold;
-    color: #70452e;
+    margin-top: 5px;
 }
 
-#board-form input,
 #board-form select,
 #board-form textarea {
     width: 100%;
-    padding: 11px;
-    border: 1px solid #d7b99b;
-    border-radius: 5px;
-    font-size: 14px;
-    background: white;
+    padding: 12px;
+    border: 1px solid #e5c6a5;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: inherit;
 }
 
 #board-form textarea {
-    height: 120px;
+    min-height: 120px;
     resize: vertical;
 }
 
 #board-submit {
-    margin-top: 15px;
-    padding: 11px 22px;
-    border: none;
-    border-radius: 5px;
-    background: #a66a43;
+    background: #e88945;
     color: white;
-    font-size: 14px;
+    border: none;
+    padding: 13px;
+    border-radius: 6px;
+    font-size: 16px;
     font-weight: bold;
     cursor: pointer;
 }
 
 #board-submit:hover {
-    background: #70452e;
+    background: #c96d2e;
 }
 
 #post-list {
@@ -488,131 +331,170 @@
 }
 
 .post-item {
-    padding: 18px;
-    border: 1px solid #ead8c5;
-    border-radius: 8px;
     background: white;
-}
-
-.post-item h3 {
-    margin-bottom: 10px;
-    color: #70452e;
-    font-size: 18px;
+    border: 1px solid #efd6bd;
+    border-radius: 8px;
+    padding: 18px;
+    position: relative;
 }
 
 .post-category {
     display: inline-block;
-    margin-bottom: 10px;
-    padding: 5px 9px;
+    background: #ffe0c2;
+    color: #995222;
+    padding: 6px 10px;
     border-radius: 5px;
-    background: #f6d2a8;
-    color: #70452e;
-    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 12px;
 }
 
 .post-content {
-    margin: 10px 0;
-    line-height: 1.7;
-    font-size: 14px;
     white-space: pre-wrap;
+    line-height: 1.7;
+    margin: 5px 0 15px;
     overflow-wrap: anywhere;
 }
 
 .post-date {
-    margin-top: 12px;
     color: #999;
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .delete-post {
-    float: right;
-    padding: 7px 12px;
+    position: absolute;
+    right: 15px;
+    top: 15px;
     border: none;
-    border-radius: 5px;
-    background: #c96b58;
+    background: #d9534f;
     color: white;
+    padding: 7px 12px;
+    border-radius: 5px;
     cursor: pointer;
 }
 
 .delete-post:hover {
-    background: #a83e31;
+    background: #b52b27;
 }
 
 .empty-board {
-    padding: 30px;
     text-align: center;
+    padding: 30px;
     color: #999;
     background: white;
-    border: 1px dashed #d7b99b;
     border-radius: 8px;
 }
 
-@media (max-width: 600px) {
-    #board {
-        margin: 20px 15px;
-        padding: 15px;
+/* 푸터 */
+footer {
+    background: #e88945;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+/* 태블릿 */
+@media (max-width: 900px) {
+    #content {
+        flex-direction: column;
+    }
+
+    aside {
+        width: 100%;
     }
 }
 
-    </style>
+/* 모바일 */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    #main-menu > li > a {
+        padding: 14px 10px;
+        font-size: 14px;
+    }
+
+    #content {
+        padding: 15px;
+    }
+
+    .animal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .animal-card img {
+        height: 250px;
+    }
+
+    #search-area {
+        flex-wrap: wrap;
+    }
+
+    #search-keyword {
+        flex-basis: 100%;
+    }
+
+    #board {
+        margin: 15px;
+        padding: 18px;
+    }
+}
+</style>
 </head>
 
 <body>
+
 <div id="wrapper">
 
+    <!-- 제목 -->
     <header>
-        <h1>반려동물 소개마당</h1>
-        <p>사랑스러운 고양이와 강아지의 다양한 품종을 알아보세요!</p>
+        <h1>🐾 반려동물 소개마당 🐾</h1>
+        <p>사랑스러운 고양이와 강아지의 다양한 품종을 만나보세요!</p>
     </header>
 
-    <!-- 상단 메뉴 -->
+    <!-- 메뉴 -->
     <nav>
-        <ul class="main-menu">
-            <li>
-                <a href="#cats">고양이</a>
-            </li>
+        <ul id="main-menu">
+            <li><a href="#home">홈</a></li>
 
-            <li>
-                <a href="#dogs">강아지</a>
-            </li>
+            <li><a href="#cats">고양이</a></li>
 
-            <li>
+            <li><a href="#dogs">강아지</a></li>
+
+            <li class="more-menu">
                 <a href="#">더 많은 정보 ▼</a>
 
-                <ul class="outer-menu">
+                <ul class="sub-menu">
                     <li>
-                        <a href="#cats">고양이 ▶</a>
-
-                        <ul class="inner-menu">
+                        <a href="#">고양이 ▶</a>
+                        <ul class="sub-menu">
                             <li>
-                                <a href="#cats">고양이 품종 ▶</a>
-
-                                <ul class="third-menu">
-                                    <li><a href="https://ko.wikipedia.org/wiki/먼치킨_(고양이)" target="_blank" rel="noopener">먼치킨</a></li>
-                                    <li><a href="https://ko.wikipedia.org/wiki/페르시안" target="_blank" rel="noopener">페르시안</a></li>
-                                    <li><a href="https://ko.wikipedia.org/wiki/러시안_블루" target="_blank" rel="noopener">러시안 블루</a></li>
-                                    <li><a href="https://ko.wikipedia.org/wiki/샴고양이" target="_blank" rel="noopener">샴</a></li>
-                                    <li><a href="https://ko.wikipedia.org/wiki/스코티시_폴드" target="_blank" rel="noopener">스코티시 폴드</a></li>
-                                    <li><a href="https://ko.wikipedia.org/wiki/브리티시_쇼트헤어" target="_blank" rel="noopener">브리티시 쇼트헤어</a></li>
+                                <a href="#">고양이 품종 ▶</a>
+                                <ul class="sub-menu">
+                                    <li><a href="https://ko.wikipedia.org/wiki/먼치킨_(고양이)" target="_blank">먼치킨</a></li>
+                                    <li><a href="https://ko.wikipedia.org/wiki/페르시안" target="_blank">페르시안</a></li>
+                                    <li><a href="https://ko.wikipedia.org/wiki/러시안_블루" target="_blank">러시안 블루</a></li>
+                                    <li><a href="https://ko.wikipedia.org/wiki/샴고양이" target="_blank">샴</a></li>
+                                    <li><a href="https://ko.wikipedia.org/wiki/스코티시_폴드" target="_blank">스코티시 폴드</a></li>
+                                    <li><a href="https://ko.wikipedia.org/wiki/벵갈고양이" target="_blank">벵갈</a></li>
                                 </ul>
                             </li>
                         </ul>
                     </li>
 
                     <li>
-                        <a href="#dogs">강아지 ▶</a>
-
-                        <ul class="inner-menu">
+                        <a href="#">강아지 ▶</a>
+                        <ul class="sub-menu">
                             <li>
-                                <a href="#dogs">강아지 품종 ▶</a>
-
-                                <ul class="third-menu">
-                                    <li><a href="https://ko.wikipedia.org/wiki/말티즈" target="_blank" rel="noopener">말티즈</a></li>
-                                    <li><a href="https://ko.wikipedia.org/wiki/푸들" target="_blank" rel="noopener">푸들</a></li>
-                                    <li><a href="https://ko.wikipedia.org/wiki/포메라니안" target="_blank" rel="noopener">포메라니안</a></li>
-                                    <li><a href="https://ko.wikipedia.org/wiki/골든_리트리버" target="_blank" rel="noopener">골든 리트리버</a></li>
-                                    <li><a href="https://ko.wikipedia.org/wiki/웰시_코기" target="_blank" rel="noopener">웰시코기</a></li>
-                                    <li><a href="https://ko.wikipedia.org/wiki/시바견" target="_blank" rel="noopener">시바견</a></li>
+                                <a href="#">강아지 품종 ▶</a>
+                                <ul class="sub-menu">
+                                    <li><a href="https://ko.wikipedia.org/wiki/골든_리트리버" target="_blank">골든 리트리버</a></li>
+                                    <li><a href="https://ko.wikipedia.org/wiki/푸들" target="_blank">푸들</a></li>
+                                    <li><a href="https://ko.wikipedia.org/wiki/포메라니안" target="_blank">포메라니안</a></li>
+                                    <li><a href="https://ko.wikipedia.org/wiki/말티즈" target="_blank">말티즈</a></li>
+                                    <li><a href="https://ko.wikipedia.org/wiki/시바견" target="_blank">시바견</a></li>
+                                    <li><a href="https://ko.wikipedia.org/wiki/비숑_프리제" target="_blank">비숑 프리제</a></li>
                                 </ul>
                             </li>
                         </ul>
@@ -622,135 +504,204 @@
         </ul>
     </nav>
 
-    <!-- 검색 -->
-    <section id="search-area">
-        <h2>반려동물 검색</h2>
-
-        <div class="search-box">
-            <input
-                type="text"
-                id="keyword"
-                placeholder="품종 이름을 검색하세요."
-            >
-
-            <select id="category">
-                <option value="all">전체</option>
-                <option value="cat">고양이</option>
-                <option value="dog">강아지</option>
-            </select>
-
-            <button id="search-button">검색</button>
-        </div>
-    </section>
-
-    <!-- 본문 -->
+    <!-- 메인 콘텐츠 -->
     <div id="content">
 
-        <main id="main-section">
+        <main id="home">
 
-            <section id="cats">
-                <h2 class="section-title">🐱 고양이 소개</h2>
-                <div class="animal-grid" id="cat-list"></div>
+            <section>
+                <h2 class="section-title">반려동물 소개</h2>
+                <p>
+                    고양이와 강아지는 사람들에게 사랑받는 대표적인 반려동물입니다.
+                    아래에서 다양한 품종의 특징을 확인해 보세요.
+                </p>
             </section>
 
-            <section id="dogs" style="margin-top:40px;">
-                <h2 class="section-title">🐶 강아지 소개</h2>
-                <div class="animal-grid" id="dog-list"></div>
+            <!-- 고양이 -->
+            <section id="cats">
+                <h2 class="section-title">🐱 고양이 품종</h2>
+
+                <div class="animal-grid">
+
+                    <article class="animal-card" id="munchkin">
+                        <img src="https://loremflickr.com/600/400/munchkin,cat" alt="먼치킨 고양이">
+                        <div class="animal-info">
+                            <h3>먼치킨</h3>
+                            <p>짧은 다리가 특징인 고양이입니다. 활발하고 호기심이 많습니다.</p>
+                            <a href="https://ko.wikipedia.org/wiki/먼치킨_(고양이)" target="_blank">자세히 보기</a>
+                        </div>
+                    </article>
+
+                    <article class="animal-card" id="persian">
+                        <img src="https://loremflickr.com/600/400/persian,cat" alt="페르시안 고양이">
+                        <div class="animal-info">
+                            <h3>페르시안</h3>
+                            <p>풍성하고 긴 털과 둥근 얼굴이 특징이며 차분한 성격을 가지고 있습니다.</p>
+                            <a href="https://ko.wikipedia.org/wiki/페르시안" target="_blank">자세히 보기</a>
+                        </div>
+                    </article>
+
+                    <article class="animal-card" id="russianblue">
+                        <img src="https://loremflickr.com/600/400/russianblue,cat" alt="러시안 블루 고양이">
+                        <div class="animal-info">
+                            <h3>러시안 블루</h3>
+                            <p>은빛이 도는 회색 털과 초록색 눈이 특징인 고양이입니다.</p>
+                            <a href="https://ko.wikipedia.org/wiki/러시안_블루" target="_blank">자세히 보기</a>
+                        </div>
+                    </article>
+
+                    <article class="animal-card" id="siamese">
+                        <img src="https://loremflickr.com/600/400/siamese,cat" alt="샴 고양이">
+                        <div class="animal-info">
+                            <h3>샴</h3>
+                            <p>푸른 눈과 얼굴, 귀, 발끝의 짙은 색이 특징입니다. 사람을 잘 따릅니다.</p>
+                            <a href="https://ko.wikipedia.org/wiki/샴고양이" target="_blank">자세히 보기</a>
+                        </div>
+                    </article>
+
+                    <article class="animal-card" id="scottishfold">
+                        <img src="https://loremflickr.com/600/400/scottishfold,cat" alt="스코티시 폴드 고양이">
+                        <div class="animal-info">
+                            <h3>스코티시 폴드</h3>
+                            <p>앞으로 접힌 귀가 특징이며 둥근 얼굴을 가지고 있습니다.</p>
+                            <a href="https://ko.wikipedia.org/wiki/스코티시_폴드" target="_blank">자세히 보기</a>
+                        </div>
+                    </article>
+
+                    <article class="animal-card" id="bengal">
+                        <img src="https://loremflickr.com/600/400/bengal,cat" alt="벵갈 고양이">
+                        <div class="animal-info">
+                            <h3>벵갈</h3>
+                            <p>표범을 닮은 무늬가 특징이며 활동량이 많고 호기심이 풍부합니다.</p>
+                            <a href="https://ko.wikipedia.org/wiki/벵갈고양이" target="_blank">자세히 보기</a>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- 강아지 -->
+            <section id="dogs">
+                <h2 class="section-title">🐶 강아지 품종</h2>
+
+                <div class="animal-grid">
+
+                    <article class="animal-card" id="golden">
+                        <img src="https://loremflickr.com/600/400/goldenretriever,dog" alt="골든 리트리버">
+                        <div class="animal-info">
+                            <h3>골든 리트리버</h3>
+                            <p>온순하고 친근한 성격으로 잘 알려져 있으며 가족과 잘 어울립니다.</p>
+                            <a href="https://ko.wikipedia.org/wiki/골든_리트리버" target="_blank">자세히 보기</a>
+                        </div>
+                    </article>
+
+                    <article class="animal-card" id="poodle">
+                        <img src="https://loremflickr.com/600/400/poodle,dog" alt="푸들">
+                        <div class="animal-info">
+                            <h3>푸들</h3>
+                            <p>영리하고 학습 능력이 뛰어나며 곱슬곱슬한 털이 특징입니다.</p>
+                            <a href="https://ko.wikipedia.org/wiki/푸들" target="_blank">자세히 보기</a>
+                        </div>
+                    </article>
+
+                    <article class="animal-card" id="pomeranian">
+                        <img src="https://loremflickr.com/600/400/pomeranian,dog" alt="포메라니안">
+                        <div class="animal-info">
+                            <h3>포메라니안</h3>
+                            <p>풍성한 털과 작은 체구가 특징이며 활발하고 당당한 성격입니다.</p>
+                            <a href="https://ko.wikipedia.org/wiki/포메라니안" target="_blank">자세히 보기</a>
+                        </div>
+                    </article>
+
+                    <article class="animal-card" id="maltese">
+                        <img src="https://loremflickr.com/600/400/maltese,dog" alt="말티즈">
+                        <div class="animal-info">
+                            <h3>말티즈</h3>
+                            <p>하얗고 부드러운 털을 가지고 있으며 애교가 많은 소형견입니다.</p>
+                            <a href="https://ko.wikipedia.org/wiki/말티즈" target="_blank">자세히 보기</a>
+                        </div>
+                    </article>
+
+                    <article class="animal-card" id="shiba">
+                        <img src="https://loremflickr.com/600/400/shibainu,dog" alt="시바견">
+                        <div class="animal-info">
+                            <h3>시바견</h3>
+                            <p>일본 원산의 견종으로 독립심이 강하고 충성심이 있습니다.</p>
+                            <a href="https://ko.wikipedia.org/wiki/시바견" target="_blank">자세히 보기</a>
+                        </div>
+                    </article>
+
+                    <article class="animal-card" id="bichon">
+                        <img src="https://loremflickr.com/600/400/bichonfrise,dog" alt="비숑 프리제">
+                        <div class="animal-info">
+                            <h3>비숑 프리제</h3>
+                            <p>솜사탕처럼 풍성한 흰 털이 특징이며 밝고 사교적인 성격입니다.</p>
+                            <a href="https://ko.wikipedia.org/wiki/비숑_프리제" target="_blank">자세히 보기</a>
+                        </div>
+                    </article>
+
+                </div>
             </section>
 
         </main>
 
         <!-- 사이드바 -->
         <aside>
-            <div class="side-box">
-                <h3>반려동물 소개</h3>
-                <p>
-                    반려동물은 우리에게 즐거움과 행복을 주는 소중한 가족입니다.
-                    다양한 품종의 특징을 알아보세요.
-                </p>
-            </div>
+            <h2>품종 바로가기</h2>
 
-            <div class="side-box">
-                <h3>고양이 품종</h3>
-                <ul>
-                    <li><a href="#animal-1">먼치킨</a></li>
-                    <li><a href="#animal-2">페르시안</a></li>
-                    <li><a href="#animal-3">러시안 블루</a></li>
-                    <li><a href="#animal-4">샴</a></li>
-                    <li><a href="#animal-5">스코티시 폴드</a></li>
-                    <li><a href="#animal-6">브리티시 쇼트헤어</a></li>
-                </ul>
-            </div>
+            <h3>🐱 고양이</h3>
+            <ul>
+                <li><a href="#munchkin">먼치킨</a></li>
+                <li><a href="#persian">페르시안</a></li>
+                <li><a href="#russianblue">러시안 블루</a></li>
+                <li><a href="#siamese">샴</a></li>
+                <li><a href="#scottishfold">스코티시 폴드</a></li>
+                <li><a href="#bengal">벵갈</a></li>
+            </ul>
 
-            <div class="side-box">
-                <h3>강아지 품종</h3>
-                <ul>
-                    <li><a href="#animal-7">말티즈</a></li>
-                    <li><a href="#animal-8">푸들</a></li>
-                    <li><a href="#animal-9">포메라니안</a></li>
-                    <li><a href="#animal-10">골든 리트리버</a></li>
-                    <li><a href="#animal-11">웰시코기</a></li>
-                    <li><a href="#animal-12">시바견</a></li>
-                </ul>
-            </div>
+            <h3>🐶 강아지</h3>
+            <ul>
+                <li><a href="#golden">골든 리트리버</a></li>
+                <li><a href="#poodle">푸들</a></li>
+                <li><a href="#pomeranian">포메라니안</a></li>
+                <li><a href="#maltese">말티즈</a></li>
+                <li><a href="#shiba">시바견</a></li>
+                <li><a href="#bichon">비숑 프리제</a></li>
+            </ul>
         </aside>
 
     </div>
-    
-<!-- 방문자 게시판 -->
-<section id="board">
 
-    <h2>📝 방문자 게시판</h2>
+    <!-- 방문자 게시판 -->
+    <section id="board">
+        <h2>🐾 방문자 게시판</h2>
 
-    <p style="margin-bottom:20px; color:#777; font-size:14px;">
-        반려동물에 관한 이야기나 궁금한 점을 자유롭게 남겨보세요!
-    </p>
+        <form id="board-form">
 
-    <form id="board-form">
+            <label for="post-category">동물 종류</label>
+            <select id="post-category" required>
+                <option value="">동물 종류를 선택하세요</option>
+                <option value="cat">고양이</option>
+                <option value="dog">강아지</option>
+            </select>
 
-        <label for="post-category">동물 종류</label>
-        <select id="post-category" required>
-            <option value="">동물을 선택하세요</option>
-            <option value="cat">고양이</option>
-            <option value="dog">강아지</option>
-        </select>
+            <label for="post-breed">품종</label>
+            <select id="post-breed" required disabled>
+                <option value="">먼저 동물 종류를 선택하세요</option>
+            </select>
 
-        <label for="post-breed">품종</label>
-        <select id="post-breed" required disabled>
-            <option value="">먼저 동물 종류를 선택하세요</option>
-        </select>
+            <label for="post-content">내용</label>
+            <textarea id="post-content"
+                placeholder="반려동물에 대한 이야기를 작성해 주세요."
+                required></textarea>
 
-        <label for="post-title">제목</label>
-        <input
-            type="text"
-            id="post-title"
-            placeholder="게시글 제목을 입력하세요."
-            maxlength="50"
-            required
-        >
+            <button type="submit" id="board-submit">게시글 등록</button>
 
-        <label for="post-content">내용</label>
-        <textarea
-            id="post-content"
-            placeholder="반려동물에 관한 이야기를 작성해 주세요."
-            maxlength="1000"
-            required
-        ></textarea>
+        </form>
 
-        <button type="submit" id="board-submit">
-            게시글 등록
-        </button>
-
-    </form>
-
-    <h3 style="margin-bottom:15px; color:#70452e;">
-        등록된 게시글
-    </h3>
-
-    <div id="post-list"></div>
-
-</section>
-
+        <h3 style="margin-bottom:15px;">등록된 게시글</h3>
+        <div id="post-list"></div>
+    </section>
 
     <footer>
         <p>반려동물 소개마당 | 고양이와 강아지를 사랑하는 공간</p>
@@ -761,221 +712,230 @@
 <script>
 $(document).ready(function() {
 
-    const animals = [
-        {
-            id: 1,
-            name: "먼치킨",
-            type: "cat",
-            image: "https://i.namu.wiki/i/iJWAST5osfQ7hy6RsWzR9IhiXH_wI-c3losy8jOz3FOPRA_S91I6ZxiTIEjJxWPTL5xdgjTfzATvSzk3FDg5l1Q4epSfF-gbKlo0md1Q-oideze8hCll9NEW-Yt5M7UEQIKon5OydEhSr0_AoLFjZXENnbP_eUA4Zr5nuU1eefg.webp",
-            description: "짧은 다리가 특징이며 활발하고 호기심이 많은 고양이입니다.",
-            wiki: "https://ko.wikipedia.org/wiki/먼치킨_(고양이)"
+    /* 메뉴 마우스 오버 */
+    $("#main-menu > li").hover(
+        function() {
+            $(this).children(".sub-menu").first().stop(true, true).fadeIn(150);
         },
-        {
-            id: 2,
-            name: "페르시안",
-            type: "cat",
-            image: "https://i.namu.wiki/i/iJWAST5osfQ7hy6RsWzR9Abm3b8mX3yKz5Ps6_QN6UpI1uAQRqIOPQ5md9RUBvqjXXcMmWcDBB0xDZtG26VLU--sK7pXBWFfcTNlde81nKucYVhUmRPGxsz7NhU-XeUXVOZi3tOAVIoO-pKgASo9bSFX_ChHjp6ruvAGLOkdj5E.webp",
-            description: "풍성하고 긴 털과 둥근 얼굴이 특징인 온순한 고양이입니다.",
-            wiki: "https://ko.wikipedia.org/wiki/페르시안"
-        },
-        {
-            id: 3,
-            name: "러시안 블루",
-            type: "cat",
-            image: "https://i.namu.wiki/i/iJWAST5osfQ7hy6RsWzR9H_s3c0F-xrt8aFUJLxWtBIEj-6M7pUYoZ71xFPBtuQSXhAN-Kb_BY9pXDwefbwhDu2e4i67eEP_Z8dHx_C1UMIELTC5vrOnBUivVqT41FzzAZPMQYDZHq7wFrdE6Wg1gy-ZS0HiN7GLB2sxylVjW-g.webp",
-            description: "은빛이 도는 푸른 털과 초록색 눈을 가진 고양이입니다.",
-            wiki: "https://ko.wikipedia.org/wiki/러시안_블루"
-        },
-        {
-            id: 4,
-            name: "샴",
-            type: "cat",
-            image: "https://i.namu.wiki/i/iJWAST5osfQ7hy6RsWzR9KWvDgATNHJdOkwi3L4z69yCWpPV3tNEe5MnHE6SjOwDIm4VEJ3M7glDY8HeJax_s2om4tFhAXmE0VbAkSsboZCA-uITcpkXhMmQQtvx401dzy76WF0rxTmPKU_6DufN8lUWalMUUdt-1yYUIbRy2-c.webp",
-            description: "날씬한 몸과 푸른 눈이 특징이며 사람과 교감하기를 좋아합니다.",
-            wiki: "https://ko.wikipedia.org/wiki/샴고양이"
-        },
-        {
-            id: 5,
-            name: "스코티시 폴드",
-            type: "cat",
-            image: "https://i.namu.wiki/i/iJWAST5osfQ7hy6RsWzR9H6RhOBHpHN-iNd_q70EAvczKxwOd5LZPWQxiRCnvECfPsWvy699ywEIF2YuUxgbNazDwIUfvihtaQlXFJfGeuZG8UA-KUeKWKUfkK69RmDicmWFExvE3I7ppWLLtP8JO2djzZBC86o9B0qEfOo5BrI.webp",
-            description: "앞으로 접힌 귀가 특징이며 둥근 얼굴을 가진 고양이입니다.",
-            wiki: "https://ko.wikipedia.org/wiki/스코티시_폴드"
-        },
-        {
-            id: 6,
-            name: "브리티시 쇼트헤어",
-            type: "cat",
-            image: "https://i.namu.wiki/i/iJWAST5osfQ7hy6RsWzR9PSAoEwFgpd_r-G8zQFwrkUgLbMX1pvlpbjKKMeIavZMDRVFLiAOaMOVNf0qYQkvuepAwkgfl9VVP0wCMQESVOUrBdrvM1kxOfzsDP9ukW2KqLLamssP18AxDAGlsJgqTJ9U7wxCHARxcquZjvEXzPo.webp",
-            description: "탄탄한 체형과 짧고 촘촘한 털을 가진 차분한 고양이입니다.",
-            wiki: "https://ko.wikipedia.org/wiki/브리티시_쇼트헤어"
-        },
-        {
-            id: 7,
-            name: "말티즈",
-            type: "dog",
-            image: "https://i.namu.wiki/i/iJWAST5osfQ7hy6RsWzR9E_sbHhTwjw1BPmHOpV14-YRJUPH9lfwRAaZMRLzd71r0-545wKYv69P5Asir5w_NdbQIZDQD11epPD1Yqvb7dqrbl5gw2TY0hO03CcD5BZucn7wVFtF_3Kl-wVbY6dqZWdBdi90GTItXcUWDnu5Ko0.webp",
-            description: "작은 체구와 하얀 털이 특징이며 애교가 많은 반려견입니다.",
-            wiki: "https://ko.wikipedia.org/wiki/말티즈"
-        },
-        {
-            id: 8,
-            name: "푸들",
-            type: "dog",
-            image: "https://i.namu.wiki/i/iJWAST5osfQ7hy6RsWzR9ENQNu2BUyTjk0MJrSKumYkp8YHdWh8nBPRh0KJu22QkuMl1UiJ0ebdCi4tFmzcrmTpv7IWt9SYLarerIrhJqxCHXczk-Zhw95Ynm6gy4khGnO9PDFXrrM2Gt7acdPXkdDB75kL3Yrw-Dfr5fPRxuIg.webp",
-            description: "곱슬곱슬한 털이 특징이며 영리하고 훈련 능력이 뛰어납니다.",
-            wiki: "https://ko.wikipedia.org/wiki/푸들"
-        },
-        {
-            id: 9,
-            name: "포메라니안",
-            type: "dog",
-            image: "https://i.namu.wiki/i/iJWAST5osfQ7hy6RsWzR9Ky6rNDhhpmQQiB8ft2cpeQ9ejp07MvxcFmAEA2YFoY_BgTQxLOgG3-IOi4ckLSFQqy60c9WZmbKYT_DkZQ4wdd2Mcvh6GcuLCA8wznXFwQGPMLe3fsLeMNVk4lrdn1lltUl7zrdzBjLo7tkoP8OavM.webp",
-            description: "풍성한 털과 작은 체구를 가진 활발하고 용감한 강아지입니다.",
-            wiki: "https://ko.wikipedia.org/wiki/포메라니안"
-        },
-        {
-            id: 10,
-            name: "골든 리트리버",
-            type: "dog",
-            image: "https://i.namu.wiki/i/iJWAST5osfQ7hy6RsWzR9AZuLnTPzTocOyRjE91mRJQzwLauQ3o5w3XCBxoMiDQ62iIp6iRbyjyrkzuLqUDIslGKG5tOjRMcUz6r_W-79pvcfvK9UrrhoxoDjxSxUGLvKBYtGKR4HmQwffhboHy1pjQ8xasfiVnpCj8K-K6ZTwo.webp",
-            description: "친근하고 온순한 성격으로 가족 반려견으로 사랑받습니다.",
-            wiki: "https://ko.wikipedia.org/wiki/골든_리트리버"
-        },
-        {
-            id: 11,
-            name: "웰시코기",
-            type: "dog",
-            image: "https://i.namu.wiki/i/iJWAST5osfQ7hy6RsWzR9HD2F5_qOv0mhHwnkEIBnwHqsWIvsq578gmmEw38WkyJ4af3R-hrRKTM8q3PlpDvWpkM5TWBozJh5xS77Ib-Aqfr74nkbAgtWqni-Sh36ypnPVGw_7SRJGUT15qkvuCvrbsAF-IdKhAlerbIpPIrAHk.webp",
-            description: "짧은 다리와 긴 몸이 특징이며 활발하고 영리한 강아지입니다.",
-            wiki: "https://ko.wikipedia.org/wiki/웰시_코기"
-        },
-        {
-            id: 12,
-            name: "시바견",
-            type: "dog",
-            image: "https://i.namu.wiki/i/iJWAST5osfQ7hy6RsWzR9Nxi5SW-JMwAoO1JWje3m8EPrVwaXEAa1B5xMol0dmYuE1ce91jKYu9kli0JCeGaxbtAFomeV0S1WYVtldwHEHk3-PpcDxHsqAix-KV6v6p7p9Of4c84QQg9H1yZnYoI7m9lZo2d0mEDoz88_ECvw5g.webp",
-            description: "여우를 닮은 얼굴과 말린 꼬리가 특징인 일본 견종입니다.",
-            wiki: "https://ko.wikipedia.org/wiki/시바견"
+        function() {
+            $(this).children(".sub-menu").first().stop(true, true).fadeOut(150);
         }
-    ];
+    );
 
-    // 동물 카드 생성
-    function createCard(animal) {
-        return `
-            <article class="animal-card" id="animal-${animal.id}">
-                <img
-                    src="${animal.image}"
-                    alt="${animal.name} 사진"
-                    loading="lazy"
-                    onerror="this.alt='이미지를 불러올 수 없습니다.'"
-                >
+    $(".sub-menu > li").hover(
+        function() {
+            $(this).children(".sub-menu").first().stop(true, true).fadeIn(150);
+        },
+        function() {
+            $(this).children(".sub-menu").first().stop(true, true).fadeOut(150);
+        }
+    );
 
-                <div class="animal-info">
-                    <h3>${animal.name}</h3>
-                    <p>${animal.description}</p>
+    /* 검색 기능 */
+    $("#search-button").on("click", function() {
+        const keyword = $("#search-keyword").val().trim().toLowerCase();
+        const category = $("#search-category").val();
 
-                    <a
-                        class="detail-link"
-                        href="${animal.wiki}"
-                        target="_blank"
-                        rel="noopener"
-                    >
-                        자세히 알아보기
-                    </a>
-                </div>
-            </article>
-        `;
+        $(".animal-card").each(function() {
+            const card = $(this);
+            const name = card.find("h3").text().toLowerCase();
+            const description = card.find("p").text().toLowerCase();
+
+            const isCat = card.closest("#cats").length > 0;
+            const isDog = card.closest("#dogs").length > 0;
+
+            let categoryMatch = true;
+
+            if (category === "cat") categoryMatch = isCat;
+            if (category === "dog") categoryMatch = isDog;
+
+            const keywordMatch =
+                name.includes(keyword) ||
+                description.includes(keyword);
+
+            card.toggle(categoryMatch && keywordMatch);
+        });
+    });
+
+    $("#search-keyword").on("keyup", function(event) {
+        if (event.key === "Enter") {
+            $("#search-button").click();
+        }
+    });
+
+    /* 게시판 품종 목록 */
+    const breedList = {
+        cat: [
+            "먼치킨",
+            "페르시안",
+            "러시안 블루",
+            "샴",
+            "스코티시 폴드",
+            "벵갈"
+        ],
+        dog: [
+            "골든 리트리버",
+            "푸들",
+            "포메라니안",
+            "말티즈",
+            "시바견",
+            "비숑 프리제"
+        ]
+    };
+
+    /* 저장된 게시글 불러오기 */
+    let posts = [];
+
+    try {
+        posts = JSON.parse(localStorage.getItem("petBoardPosts")) || [];
+
+        if (!Array.isArray(posts)) {
+            posts = [];
+        }
+    } catch (error) {
+        posts = [];
     }
 
-    // 동물 목록 표시
-    function showAnimals(list) {
-        $("#cat-list").empty();
-        $("#dog-list").empty();
+    /* 게시글 저장 */
+    function savePosts() {
+        try {
+            localStorage.setItem("petBoardPosts", JSON.stringify(posts));
+        } catch (error) {
+            alert("게시글을 저장할 수 없습니다. 브라우저 저장 공간을 확인해 주세요.");
+        }
+    }
 
-        const cats = list.filter(function(animal) {
-            return animal.type === "cat";
-        });
+    /* 동물 종류 선택 시 품종 변경 */
+    $("#post-category").on("change", function() {
+        const category = $(this).val();
+        const breedSelect = $("#post-breed");
 
-        const dogs = list.filter(function(animal) {
-            return animal.type === "dog";
-        });
+        breedSelect.empty();
 
-        if (cats.length === 0 && dogs.length === 0) {
-            $("#cat-list").html(
-                '<p class="no-result">검색 결과가 없습니다.</p>'
+        if (!category) {
+            breedSelect.append(
+                '<option value="">먼저 동물 종류를 선택하세요</option>'
             );
-            $("#cats").show();
-            $("#dogs").hide();
+            breedSelect.prop("disabled", true);
             return;
         }
 
-        cats.forEach(function(animal) {
-            $("#cat-list").append(createCard(animal));
+        breedSelect.append(
+            '<option value="">품종을 선택하세요</option>'
+        );
+
+        breedList[category].forEach(function(breed) {
+            $("<option>")
+                .val(breed)
+                .text(breed)
+                .appendTo(breedSelect);
         });
 
-        dogs.forEach(function(animal) {
-            $("#dog-list").append(createCard(animal));
-        });
+        breedSelect.prop("disabled", false);
+    });
 
-        $("#cats").toggle(cats.length > 0);
-        $("#dogs").toggle(dogs.length > 0);
-    }
+    /* 게시글 등록 */
+    $("#board-form").on("submit", function(event) {
+        event.preventDefault();
 
-    // 검색 기능
-    function updateSearch() {
-        const keyword = $("#keyword").val().trim().toLowerCase();
-        const category = $("#category").val();
+        const category = $("#post-category").val();
+        const breed = $("#post-breed").val();
+        const content = $("#post-content").val().trim();
 
-        const filtered = animals.filter(function(animal) {
-            const matchesName =
-                animal.name.toLowerCase().includes(keyword);
+        if (!category || !breed || !content) {
+            alert("동물 종류, 품종, 내용을 모두 입력해 주세요.");
+            return;
+        }
 
-            const matchesDescription =
-                animal.description.toLowerCase().includes(keyword);
+        const categoryName = category === "cat" ? "고양이" : "강아지";
 
-            const matchesCategory =
-                category === "all" || animal.type === category;
+        const newPost = {
+            id: Date.now().toString() + Math.random().toString(16).slice(2),
+            category: categoryName,
+            breed: breed,
+            content: content,
+            date: new Date().toLocaleString("ko-KR")
+        };
 
-            return (matchesName || matchesDescription) && matchesCategory;
-        });
+        posts.unshift(newPost);
 
-        showAnimals(filtered);
+        savePosts();
+        showPosts();
 
-        if (keyword === "" && category === "all") {
-            $("#result-message").remove();
-        } else {
-            if ($("#result-message").length === 0) {
-                $("#main-section").prepend(
-                    '<p id="result-message"></p>'
-                );
-            }
+        $("#board-form")[0].reset();
 
-            $("#result-message").text(
-                "검색 결과: " + filtered.length + "개"
+        $("#post-breed")
+            .prop("disabled", true)
+            .html('<option value="">먼저 동물 종류를 선택하세요</option>');
+
+        alert("게시글이 등록되었습니다!");
+    });
+
+    /* 게시글 화면에 출력 */
+    function showPosts() {
+        const postList = $("#post-list");
+
+        postList.empty();
+
+        if (posts.length === 0) {
+            postList.html(
+                '<div class="empty-board">아직 등록된 게시글이 없습니다.</div>'
             );
+            return;
         }
+
+        posts.forEach(function(post) {
+            const postItem = $("<article>").addClass("post-item");
+
+            const deleteButton = $("<button>")
+                .addClass("delete-post")
+                .attr("type", "button")
+                .attr("data-id", post.id)
+                .text("삭제");
+
+            const categoryLabel = $("<span>")
+                .addClass("post-category")
+                .text(post.category + " · " + post.breed);
+
+            const content = $("<p>")
+                .addClass("post-content")
+                .text(post.content);
+
+            const date = $("<p>")
+                .addClass("post-date")
+                .text("작성일: " + post.date);
+
+            postItem.append(deleteButton);
+            postItem.append(categoryLabel);
+            postItem.append(content);
+            postItem.append(date);
+
+            postList.append(postItem);
+        });
     }
 
-    // 검색 버튼
-    $("#search-button").on("click", function() {
-        updateSearch();
-    });
+    /* 게시글 삭제 */
+    $("#post-list").on("click", ".delete-post", function() {
+        const postId = $(this).attr("data-id");
 
-    // Enter 키 검색
-    $("#keyword").on("keydown", function(event) {
-        if (event.key === "Enter") {
-            updateSearch();
+        const confirmed = confirm("정말 이 게시글을 삭제하시겠습니까?");
+
+        if (!confirmed) {
+            return;
         }
+
+        posts = posts.filter(function(post) {
+            return post.id !== postId;
+        });
+
+        savePosts();
+        showPosts();
+
+        alert("게시글이 삭제되었습니다.");
     });
 
-    // 분류 변경
-    $("#category").on("change", function() {
-        updateSearch();
-    });
-
-    // 초기 화면 출력
-    showAnimals(animals);
+    /* 페이지를 처음 열었을 때 저장된 게시글 출력 */
+    showPosts();
 
 });
 </script>
